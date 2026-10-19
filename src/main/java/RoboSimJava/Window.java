@@ -29,12 +29,14 @@ public class Window extends JFrame {
         panel.setBackground(Main.checkTheme ? Main.frameColorDark : Main.frameColorLight);
         panel.add(addHeader());
         add(panel);
-
     }
 
     private JPanel addHeader() {
         headerPanel = new JPanel();
         menuPanel = new JPanel();
+
+        headerPanel.setBackground(Main.checkTheme ? Main.frameColorDark : Main.frameColorLight);
+        menuPanel.setBackground(Main.checkTheme ? Main.frameColorDark : Main.frameColorLight);
 
         menuPanel.setLayout(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         menuPanel.setOpaque(false);
@@ -63,6 +65,17 @@ public class Window extends JFrame {
 //            changeLanguage(languageButton.getSelectedIndex());
         });
 
+        exitButton = new JButton("Выход");
+        exitButton.setFont(font);
+        exitButton.setFocusPainted(false);
+        exitButton.setBackground(Main.checkTheme ? Main.buttonColorDark : Main.buttonColorLight);
+        exitButton.setForeground(Main.checkTheme ? Main.textColorDark : Main.textColorLight);
+        menuPanel.add(exitButton);
+
+        exitButton.addActionListener(e -> {
+            handleWindowExiting();
+        });
+
         headerPanel.add(menuPanel);
 
 
@@ -83,6 +96,19 @@ public class Window extends JFrame {
                 this,
                 "Точно хотите выйти?",
                 "Выход",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE
+        );
+        if (confirm == JOptionPane.YES_OPTION){
+            System.exit(0);
+        }
+    }
+
+    protected void handleWindowExiting() {
+        int confirm = JOptionPane.showConfirmDialog(
+                this,
+                "Точно хотите закрыть?",
+                "Закрыть",
                 JOptionPane.YES_NO_OPTION,
                 JOptionPane.QUESTION_MESSAGE
         );
