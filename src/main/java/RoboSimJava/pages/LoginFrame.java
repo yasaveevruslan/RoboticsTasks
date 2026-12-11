@@ -65,7 +65,7 @@ public class LoginFrame extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(550, 620);
         setResizable(false);
-        URL iconURL = getClass().getResource("/icon.png");
+        URL iconURL = getClass().getResource("/icons/icon.png");
         if (iconURL != null) {
             ImageIcon icon = new ImageIcon(iconURL);
             setIconImage(icon.getImage());
@@ -112,6 +112,7 @@ public class LoginFrame extends JFrame {
 
         String[] language = {"ру", "en", "de"};
         languageButton = new JComboBox(language);
+        languageButton.setSelectedIndex(Main.indexLanguage);
         languageButton.setFont(font);
         languageButton.setBackground(Main.checkTheme ? Main.buttonColorDark : Main.buttonColorLight);
         languageButton.setForeground(Main.checkTheme ? Main.textColorDark : Main.textColorLight);
@@ -119,7 +120,9 @@ public class LoginFrame extends JFrame {
         menuPanel.add(languageButton);
 
         languageButton.addActionListener(e -> {
+            Main.indexLanguage = languageButton.getSelectedIndex();
             changeLanguage(languageButton.getSelectedIndex());
+            System.out.println(Main.indexLanguage);
         });
 
         header.add(menuPanel);
@@ -128,7 +131,7 @@ public class LoginFrame extends JFrame {
         logoPanel.setOpaque(false);
 
         JLabel logoIcon = new JLabel();
-        URL iconURL = getClass().getResource("/icon.png");
+        URL iconURL = getClass().getResource("/icons/icon.png");
         if (iconURL != null) {
             ImageIcon icon = new ImageIcon(iconURL);
             logoIcon.setIcon(icon);
@@ -265,7 +268,9 @@ public class LoginFrame extends JFrame {
     private void openWindow() {
         SwingUtilities.invokeLater(() -> {
             JFrame frame;
-            frame = new RoboSimJava.Window();
+            frame = new RoboSimJava.Window() {
+
+            };
             frame.setVisible(true);
         });
     }
@@ -294,6 +299,7 @@ public class LoginFrame extends JFrame {
     }
 
     private void changeLanguage(int index) {
+        languageButton.setSelectedIndex(Main.indexLanguage);
         setTitle(text[index][0]);
         themeButton.setText(text[index][1]);
         logoLabel.setText(text[index][2]);

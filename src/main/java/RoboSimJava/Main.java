@@ -10,6 +10,7 @@ public class Main {
     public static boolean isAuth = false;
     public static int idUser;
     public static boolean checkTheme = false;
+    public static int indexLanguage = 0;
 
     public static final Color frameColorDark = new Color(95, 44, 105);
     public static final Color textColorDark = new Color(57, 123, 197);
