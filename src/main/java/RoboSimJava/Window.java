@@ -13,6 +13,8 @@ public class Window extends JFrame {
     private static JButton themeButton, exitButton;
     private static JComboBox languageButton;
 
+    private CardLayout contentCardLayout;
+
     private static final String[][] sections = {
             {"/icons/home.png",     "Главная", "Home", "Startseite"},
             {"/icons/calendar.png",    "Календарь", "Calendar", "Kalender"},
@@ -39,15 +41,15 @@ public class Window extends JFrame {
         topPanel.add(addHeader(), BorderLayout.EAST);
         add(topPanel, BorderLayout.NORTH);
 
-        // Центральная область (сюда будете класть контент разделов)
-        contentPanel = new JPanel(new BorderLayout());
-        contentPanel.setBackground(Main.checkTheme ? Main.frameColorDark : Main.frameColorLight);
-        add(contentPanel, BorderLayout.CENTER);
+        add(createContentPanel(), BorderLayout.CENTER);
 
-        // Левая панель. Логику пока — заглушка, потом замените.
         sidebar = createCollapsibleSidebar(index -> {
-            // TODO: ваша логика переключения контента
-            System.out.println("Нажатие на раздел #" + index);
+            switch (index) {
+                case 0 -> contentCardLayout.show(contentPanel, "HOME");
+                case 1 -> contentCardLayout.show(contentPanel, "CALENDAR");
+                case 2 -> contentCardLayout.show(contentPanel, "RESULT");
+                case 3 -> contentCardLayout.show(contentPanel, "SETTINGS");
+            }
         });
         add(sidebar, BorderLayout.WEST);
     }
@@ -62,7 +64,8 @@ public class Window extends JFrame {
         menuPanel.setLayout(new FlowLayout(FlowLayout.RIGHT, 10, 10));
         menuPanel.setOpaque(false);
 
-        themeButton = new JButton("Тема");
+        String[] themeName = {"Тема", "Theme", "Betreff"};
+        themeButton = new JButton(themeName[Main.indexLanguage]);
         themeButton.setFont(font);
         themeButton.setFocusPainted(false);
         themeButton.setBackground(Main.checkTheme ? Main.buttonColorDark : Main.buttonColorLight);
@@ -88,7 +91,8 @@ public class Window extends JFrame {
             changeLanguage(languageButton.getSelectedIndex());
         });
 
-        exitButton = new JButton("Выход");
+        String[] exitName = {"Выход", "Exit", "exet"};
+        exitButton = new JButton(exitName[Main.indexLanguage]);
         exitButton.setFont(font);
         exitButton.setFocusPainted(false);
         exitButton.setBackground(Main.checkTheme ? Main.buttonColorDark : Main.buttonColorLight);
@@ -137,6 +141,8 @@ public class Window extends JFrame {
                 JOptionPane.QUESTION_MESSAGE
         );
         if (confirm == JOptionPane.YES_OPTION) {
+            Main.isAuth = false;
+            Main.idUser = -1;
             this.dispose();
 
             new LoginFrame().setVisible(true);
@@ -179,6 +185,9 @@ public class Window extends JFrame {
 
         java.util.List<JLabel> textLabels = new java.util.ArrayList<>();
 
+        java.util.List<JPanel> itemPanels = new java.util.ArrayList<>();
+        final int[] activeIndex = {0};
+
         for (int i = 0; i < sections.length; i++) {
             final int index = i;
             final String iconPath = sections[i][0];
@@ -201,16 +210,24 @@ public class Window extends JFrame {
 
             item.add(iconLabel, BorderLayout.WEST);
             item.add(textLabel, BorderLayout.CENTER);
+            itemPanels.add(item);
 
             item.addMouseListener(new java.awt.event.MouseAdapter() {
                 @Override public void mouseClicked(java.awt.event.MouseEvent e) {
                     if (onSectionClick != null) onSectionClick.accept(index);
+                    for (JPanel p : itemPanels) p.setBackground(bgColor);
+                    item.setBackground(Main.checkTheme ? new Color(90, 90, 90) : new Color(210, 210, 210));
+                    activeIndex[0] = index;
+
+                    if (onSectionClick != null) onSectionClick.accept(index);
                 }
                 @Override public void mouseEntered(java.awt.event.MouseEvent e) {
                     item.setBackground(hoverColor);
+                    if (activeIndex[0] != index) item.setBackground(hoverColor);
                 }
                 @Override public void mouseExited(java.awt.event.MouseEvent e) {
                     item.setBackground(bgColor);
+                    if (activeIndex[0] != index) item.setBackground(bgColor);
                 }
             });
 
@@ -239,7 +256,8 @@ public class Window extends JFrame {
         menuIconLabel.setPreferredSize(new Dimension(22, 22));
         menuIconLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
-        JLabel menuTextLabel = new JLabel("Меню");
+        String[] menuName = {"Меню", "Menu", "Mener"};
+        JLabel menuTextLabel = new JLabel(menuName[Main.indexLanguage]);
         menuTextLabel.setFont(new Font("Segoe UI", Font.PLAIN, 22));
         menuTextLabel.setForeground(textColor);
 
@@ -304,6 +322,69 @@ public class Window extends JFrame {
         return sidebar;
     }
 
+    /**
+     * Создаёт центральную область с 4 панелями, переключаемыми через CardLayout.
+     * Ключи карточек: "HOME", "CALENDAR", "RESULT", "SETTINGS".
+     */
+    private JPanel createContentPanel() {
+        contentCardLayout = new CardLayout();
+        contentPanel = new JPanel(contentCardLayout);
+        contentPanel.setBackground(Main.checkTheme ? Main.frameColorDark : Main.frameColorLight);
+
+        // 4 панели-заглушки. Замените содержимое на реальное.
+        contentPanel.add(createStubPanel("Главная",      "Содержимое раздела «Главная»"),      "HOME");
+        contentPanel.add(createStubPanel("Календарь", "Содержимое раздела «Календарь»"), "CALENDAR");
+        contentPanel.add(createStubPanel("Результат",       "Содержимое раздела «Результат»"),       "RESULT");
+        contentPanel.add(createStubPanel("Настройки",    "Содержимое раздела «Настройки»"),    "SETTINGS");
+
+        return contentPanel;
+    }
+
+    /** Панель-заглушка для демонстрации. */
+    private JPanel createStubPanel(String title, String subtitle) {
+        JPanel p = new JPanel(new BorderLayout());
+        p.setBackground(Main.checkTheme ? Main.frameColorDark : Main.frameColorLight);
+
+        JLabel header = new JLabel(title, SwingConstants.CENTER);
+        header.setFont(new Font("Segoe UI", Font.BOLD, 22));
+        header.setForeground(Main.checkTheme ? Main.textColorDark : Main.textColorLight);
+
+        JLabel sub = new JLabel(subtitle, SwingConstants.CENTER);
+        sub.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        sub.setForeground(Main.checkTheme ? Main.textColorDark : Main.textColorLight);
+
+        JPanel center = new JPanel();
+        center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
+        center.setBackground(p.getBackground());
+        header.setAlignmentX(Component.CENTER_ALIGNMENT);
+        sub.setAlignmentX(Component.CENTER_ALIGNMENT);
+        center.add(Box.createVerticalGlue());
+        center.add(header);
+        center.add(Box.createRigidArea(new Dimension(0, 8)));
+        center.add(sub);
+        center.add(Box.createVerticalGlue());
+
+        p.add(center, BorderLayout.CENTER);
+        return p;
+    }
+
+    private final java.util.Map<String, JPanel> createdCards = new java.util.HashMap<>();
+
+    private void showCard(String key) {
+        if (!createdCards.containsKey(key)) {
+            JPanel p = switch (key) {
+                case "HOME"     -> createStubPanel("Главная", "…");
+                case "CALENDAR"    -> createStubPanel("Календарь", "…");
+                case "RESULT"   -> createStubPanel("Результат", "…");
+                case "SETTINGS" -> createStubPanel("Настройки", "…");
+                default -> new JPanel();
+            };
+            contentPanel.add(p, key);
+            createdCards.put(key, p);
+        }
+        contentCardLayout.show(contentPanel, key);
+    }
+
 
     private ImageIcon loadIcon(String path, int size) {
         java.net.URL url = getClass().getResource(path);
@@ -315,9 +396,6 @@ public class Window extends JFrame {
         Image scaled = raw.getImage().getScaledInstance(size, size, Image.SCALE_SMOOTH);
         return new ImageIcon(scaled);
     }
-
-
-
 
     private void changeLanguage(int index) {
         languageButton.setSelectedIndex(Main.indexLanguage);

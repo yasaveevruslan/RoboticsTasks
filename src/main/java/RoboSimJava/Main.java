@@ -8,7 +8,7 @@ import java.awt.*;
 public class Main {
 
     public static boolean isAuth = false;
-    public static int idUser;
+    public static int idUser = -1;
     public static boolean checkTheme = false;
     public static int indexLanguage = 0;
 
