@@ -1,5 +1,6 @@
 package RoboSimJava;
 
+import RoboSimJava.pages.CalendarPanel;
 import RoboSimJava.pages.LoginFrame;
 
 import javax.swing.*;
@@ -150,13 +151,6 @@ public class Window extends JFrame {
     }
 
 
-    /**
-     * Левая панель навигации с горизонтальным масштабированием.
-     * Иконки загружаются из ресурсов проекта.
-     *
-     * @param onSectionClick колбэк с индексом раздела (0..3).
-     * @return готовая панель для BorderLayout.WEST.
-     */
     private JPanel createCollapsibleSidebar(java.util.function.IntConsumer onSectionClick) {
 
         final Color bgColor    = Main.checkTheme ? Main.frameColorDark  : Main.frameColorLight;
@@ -322,25 +316,20 @@ public class Window extends JFrame {
         return sidebar;
     }
 
-    /**
-     * Создаёт центральную область с 4 панелями, переключаемыми через CardLayout.
-     * Ключи карточек: "HOME", "CALENDAR", "RESULT", "SETTINGS".
-     */
+
     private JPanel createContentPanel() {
         contentCardLayout = new CardLayout();
         contentPanel = new JPanel(contentCardLayout);
         contentPanel.setBackground(Main.checkTheme ? Main.frameColorDark : Main.frameColorLight);
 
-        // 4 панели-заглушки. Замените содержимое на реальное.
         contentPanel.add(createStubPanel("Главная",      "Содержимое раздела «Главная»"),      "HOME");
-        contentPanel.add(createStubPanel("Календарь", "Содержимое раздела «Календарь»"), "CALENDAR");
+        contentPanel.add(createCalendarPanel(), "CALENDAR");
         contentPanel.add(createStubPanel("Результат",       "Содержимое раздела «Результат»"),       "RESULT");
         contentPanel.add(createStubPanel("Настройки",    "Содержимое раздела «Настройки»"),    "SETTINGS");
 
         return contentPanel;
     }
 
-    /** Панель-заглушка для демонстрации. */
     private JPanel createStubPanel(String title, String subtitle) {
         JPanel p = new JPanel(new BorderLayout());
         p.setBackground(Main.checkTheme ? Main.frameColorDark : Main.frameColorLight);
@@ -368,21 +357,30 @@ public class Window extends JFrame {
         return p;
     }
 
-    private final java.util.Map<String, JPanel> createdCards = new java.util.HashMap<>();
+    private JPanel createCalendarPanel() {
+        JPanel p = new JPanel(new BorderLayout(10, 10));
+        p.setBorder(BorderFactory.createEmptyBorder(16, 16, 16, 16));
 
-    private void showCard(String key) {
-        if (!createdCards.containsKey(key)) {
-            JPanel p = switch (key) {
-                case "HOME"     -> createStubPanel("Главная", "…");
-                case "CALENDAR"    -> createStubPanel("Календарь", "…");
-                case "RESULT"   -> createStubPanel("Результат", "…");
-                case "SETTINGS" -> createStubPanel("Настройки", "…");
-                default -> new JPanel();
-            };
-            contentPanel.add(p, key);
-            createdCards.put(key, p);
-        }
-        contentCardLayout.show(contentPanel, key);
+        JLabel title = new JLabel(switch (Main.indexLanguage) {
+            case 1  -> "Calendar";
+            case 2  -> "Kalender";
+            default -> "Календарь";
+        });
+        p.add(title, BorderLayout.NORTH);
+
+        CalendarPanel calendar = new CalendarPanel();
+        calendar.setOnDateSelected(date -> {
+            System.out.println("Выбрана дата: " + date);
+        });
+        p.add(calendar, BorderLayout.CENTER);
+
+        JPanel events = new JPanel(new BorderLayout());
+        events.setPreferredSize(new Dimension(260, 0));
+        JLabel eventsTitle = new JLabel("События дня");
+        events.add(eventsTitle, BorderLayout.NORTH);
+        p.add(events, BorderLayout.EAST);
+
+        return p;
     }
 
 
