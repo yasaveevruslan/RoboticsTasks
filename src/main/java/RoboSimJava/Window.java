@@ -2,6 +2,7 @@ package RoboSimJava;
 
 import RoboSimJava.pages.CalendarPanel;
 import RoboSimJava.pages.LoginFrame;
+import RoboSimJava.pages.MainPanel;
 
 import javax.swing.*;
 import java.awt.*;
@@ -322,7 +323,7 @@ public class Window extends JFrame {
         contentPanel = new JPanel(contentCardLayout);
         contentPanel.setBackground(Main.checkTheme ? Main.frameColorDark : Main.frameColorLight);
 
-        contentPanel.add(createStubPanel("Главная",      "Содержимое раздела «Главная»"),      "HOME");
+        contentPanel.add(createMainPanel(),      "HOME");
         contentPanel.add(createCalendarPanel(), "CALENDAR");
         contentPanel.add(createStubPanel("Результат",       "Содержимое раздела «Результат»"),       "RESULT");
         contentPanel.add(createStubPanel("Настройки",    "Содержимое раздела «Настройки»"),    "SETTINGS");
@@ -354,6 +355,23 @@ public class Window extends JFrame {
         center.add(Box.createVerticalGlue());
 
         p.add(center, BorderLayout.CENTER);
+        return p;
+    }
+
+    private JPanel createMainPanel(){
+        JPanel p = new JPanel(new BorderLayout(10, 10));
+        p.setBorder(BorderFactory.createEmptyBorder(16, 16, 16, 16));
+
+        JLabel title = new JLabel(switch (Main.indexLanguage) {
+            case 1  -> "Main";
+            case 2  -> "Mein";
+            default -> "Главная";
+        });
+        p.add(title, BorderLayout.NORTH);
+
+        MainPanel panel = new MainPanel();
+
+        p.add(panel, BorderLayout.CENTER);
         return p;
     }
 
