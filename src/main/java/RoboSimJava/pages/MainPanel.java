@@ -20,6 +20,7 @@ public class MainPanel extends JPanel {
         gbc.gridx = 0;
         gbc.gridy = 0;
 
+        // информация о пользователе
         JPanel infoPanel = new JPanel();
         infoPanel.setMinimumSize(new Dimension(200, 200));
         infoPanel.setBackground(new Color(182, 106, 106));
@@ -29,6 +30,7 @@ public class MainPanel extends JPanel {
         gbc.gridx = 1;
         gbc.gridy = 0;
 
+        // задачи в процессе реализации
         JPanel taskPanel = new JPanel();
         taskPanel.setMinimumSize(new Dimension(200, 200));
         taskPanel.setBackground(new Color(121, 164, 89));
@@ -38,6 +40,7 @@ public class MainPanel extends JPanel {
         gbc.gridx = 0;
         gbc.gridy = 1;
 
+        // новые задачи
         JPanel updatePanel = new JPanel();
         updatePanel.setMinimumSize(new Dimension(200, 200));
         updatePanel.setBackground(new Color(50, 158, 156));
@@ -46,6 +49,12 @@ public class MainPanel extends JPanel {
         
         gbc.gridx = 1;
         gbc.gridy = 1;
+
+        // горячие задачи
+        JPanel hotTaskPanel = new JPanel();
+        hotTaskPanel.setMinimumSize(new Dimension(200, 200));
+        hotTaskPanel.setBackground(new Color(44, 18, 18));
+        basePanel.add(hotTaskPanel, gbc);
 
         add(basePanel, BorderLayout.CENTER);
     }

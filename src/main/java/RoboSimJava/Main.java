@@ -1,9 +1,12 @@
 package RoboSimJava;
 
+import RoboSimJava.function.Database;
 import RoboSimJava.pages.LoginFrame;
 
 import javax.swing.*;
 import java.awt.*;
+import java.sql.Connection;
+
 
 public class Main {
 
@@ -20,7 +23,13 @@ public class Main {
     public static final Color buttonColorDark = new Color(131, 61, 145);
 
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         SwingUtilities.invokeLater(LoginFrame::new);
+        try (Connection c = Database.getConnection()) {
+            System.out.println("Подключено: " + c.getMetaData().getDatabaseProductVersion());
+            System.out.println("БД: " + c.getCatalog());
+        }
+        int[] r = Database.checkLogin("gorr03", "12347890");
+        System.out.println(r == null ? "Неверные данные" : "id=" + r[0] + ", role=" + r[1]);
     }
 }
