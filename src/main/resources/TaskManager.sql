@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Хост: 127.0.0.1:3306
--- Время создания: Дек 22 2026 г., 14:57
+-- Время создания: Дек 24 2026 г., 20:53
 -- Версия сервера: 8.0.30
 -- Версия PHP: 8.1.9
 
@@ -44,7 +44,11 @@ CREATE TABLE `user` (
 --
 
 INSERT INTO `user` (`id`, `name`, `surname`, `login`, `password`, `role`, `image`, `created_at`, `updated_at`) VALUES
-(1, 'Руслан', 'Ясавеев', 'gorr03', '12347890', 'superadmin', NULL, '2026-12-22 14:39:40', '2026-12-22 14:39:40');
+(1, 'Руслан', 'Ясавеев', 'gorr03', '12347890', 'superadmin', 'C:\\Users\\IT-Cube\\Desktop\\WorkWithExcel\\src\\main\\resources\\app-icon.png', '2026-12-22 14:39:40', '2026-12-24 14:10:44'),
+(3, 'Егор', 'Евлампиев', 'ostrovok', 'taRan113', 'admin', NULL, '2026-12-24 15:24:14', '2026-12-24 15:24:14'),
+(5, 'Камиль', 'Ризаев', 'uncomonq', '5236', 'user', NULL, '2026-12-24 20:48:56', '2026-12-24 20:48:56'),
+(6, 'Даниль', 'Сабиров', 'Danil_Lega', 'P@ssw0rd', 'admin', NULL, '2026-12-24 20:51:31', '2026-12-24 20:51:31'),
+(7, 'Азат', 'Бикчантаев', 'dakofev', '200910', 'admin', NULL, '2026-12-24 20:52:26', '2026-12-24 20:52:26');
 
 --
 -- Индексы сохранённых таблиц
@@ -66,7 +70,7 @@ ALTER TABLE `user`
 -- AUTO_INCREMENT для таблицы `user`
 --
 ALTER TABLE `user`
-  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'Уникальный идентификатор пользователя', AUTO_INCREMENT=3;
+  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'Уникальный идентификатор пользователя', AUTO_INCREMENT=8;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

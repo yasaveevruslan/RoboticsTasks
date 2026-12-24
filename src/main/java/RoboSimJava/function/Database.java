@@ -1,5 +1,7 @@
 package RoboSimJava.function;
 
+import RoboSimJava.Main;
+
 import java.sql.*;
 
 public final class Database {
@@ -21,8 +23,9 @@ public final class Database {
         return DriverManager.getConnection(URL, USER, PASSWORD);
     }
 
-    public static int[] checkLogin(String login, String password) throws SQLException {
-        String sql = "SELECT id, role FROM `user` WHERE login = ? AND password = ?";
+    public static User checkLogin(String login, String password) throws SQLException {
+        String sql = "SELECT id, name, surname, login, password, role, image "
+                + "FROM `user` WHERE login = ? AND password = ?";
 
         try (Connection c = getConnection();
              PreparedStatement ps = c.prepareStatement(sql)) {
@@ -32,18 +35,32 @@ public final class Database {
 
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
-                    int id = rs.getInt("id");
-                    String role = rs.getString("role");
-                    int roleCode = switch (role) {
-                        case "superadmin" -> 2;
-                        case "admin" -> 1;
-                        default -> 0;
-                    };
-                    return new int[]{id, roleCode};
+                    User u = new User();
+                    u.setId(rs.getInt("id"));
+                    u.setName(rs.getString("name"));
+                    u.setSurname(rs.getString("surname"));
+                    u.setLogin(rs.getString("login"));
+                    u.setPassword(rs.getString("password"));
+                    u.setRole(rs.getString("role"));
+                    u.setImage(rs.getString("image"));
+                    return u;
                 }
             }
         }
         return null;
+    }
+
+    public static void updateUserProfile(int id, String name, String surname, String image)
+            throws SQLException {
+        String sql = "UPDATE `user` SET name = ?, surname = ?, image = ? WHERE id = ?";
+        try (Connection c = getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, name);
+            ps.setString(2, surname);
+            ps.setString(3, image);
+            ps.setInt(4, id);
+            ps.executeUpdate();
+        }
     }
 
 }

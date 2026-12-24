@@ -7,6 +7,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.io.IOException;
 import java.net.URL;
+import java.sql.SQLException;
 
 public class LoginFrame extends JFrame {
 
@@ -250,7 +251,11 @@ public class LoginFrame extends JFrame {
         formPanel.add(authButton, gbc);
 
         authButton.addActionListener(e -> {
-            Auth a = new Auth(usernameField.getText(), new String(passwordField.getPassword()));
+            try {
+                Auth a = new Auth(usernameField.getText(), new String(passwordField.getPassword()));
+            } catch (SQLException ex) {
+                throw new RuntimeException(ex);
+            }
             if (Main.isAuth) {
                 setVisible(false);
                 openWindow();
